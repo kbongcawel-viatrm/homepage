@@ -1,5 +1,5 @@
 /**
- * bio-static-page — static asset Worker with agentic request inspection.
+ * alchemist— static asset Worker with agentic request inspection.
  *
  * Each request is evaluated by the meepo-1 detection engine over a service
  * binding. High-confidence hits are rejected with 403; everything else falls
