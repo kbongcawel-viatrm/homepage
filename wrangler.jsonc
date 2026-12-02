@@ -21,12 +21,13 @@
     }
   ],
 
-  "routes": [
-    {
-      "pattern": "bio.home-security.uk",
-      "custom_domain": true
-    }
-  ],
+  // Routes added to shadow-fiend
+  //"routes": [
+  //  {
+  //     "pattern": "bio.home-security.uk",
+  //     "custom_domain": true
+  //  }
+  //],
 
   "observability": {
     "enabled": true,
