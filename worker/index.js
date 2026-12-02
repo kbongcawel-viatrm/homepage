@@ -26,8 +26,7 @@ async function agenticHits(request, env) {
     ip: request.headers.get("cf-connecting-ip") ?? "unknown",
     port: Number(url.port) || (url.protocol === "https:" ? 443 : 80),
   };
-  const results = await Promise.allSettled(
-  [env.MEEPO_1].filter((b) => b?.check).map((b) => b.check(payload))
+  const results = await Promise.allSettled([env.MEEPO_1.check(payload)]);
 );
 
   );
@@ -48,7 +47,7 @@ export default {
         return new Response("Forbidden", { status: 403 });
       }
     } catch (e) {
-      console.log("meepo-1 check failed", e);
+      console.log("meepo_1 check failed", e);
     }
     return env.ASSETS.fetch(request);
   }
