@@ -27,9 +27,9 @@ async function agenticHits(request, env) {
     port: Number(url.port) || (url.protocol === "https:" ? 443 : 80),
   };
   const results = await Promise.allSettled(
-    [env.INVOKER, env.MEEPO]
-      .filter((b) => b?.check)
-      .map((b) => b.check(payload))
+  [env.MEEPO_1].filter((b) => b?.check).map((b) => b.check(payload))
+);
+
   );
   return results.flatMap((r, i) => {
     if (r.status === "rejected") {
@@ -48,7 +48,7 @@ export default {
         return new Response("Forbidden", { status: 403 });
       }
     } catch (e) {
-      console.log("invoker check failed", e);
+      console.log("meepo-1 check failed", e);
     }
     return env.ASSETS.fetch(request);
   }
