@@ -36,7 +36,7 @@ const projects=[
  {tag:'CLOUD & NETWORKING',name:'Private Network Infrastructure',desc:'A privacy-oriented home network design spanning WireGuard connectivity, Cloudflare Zero Trust, DNS, and host-level firewall controls.',stack:['WireGuard','Cloudflare','Firewalld','DNS','Zero Trust'],url:'https://github.com/kbongcawel-viatrm',icon:'bi-globe2'},
  {tag:'OPEN-SOURCE TOOLING',name:'boring-terminal',desc:'A Bash-focused terminal enhancement project that makes everyday Linux command-line workflows more informative and visually refined.',stack:['Bash','Linux','Shell customization'],url:'https://github.com/kbongcawel-viatrm/boring-terminal',icon:'bi-terminal'},
  {tag:'WEB DEVELOPMENT',name:'vite-apps',desc:'A collection of Vite-based web application experiments and development projects.',stack:['Vite','JavaScript','Web development'],url:'https://github.com/kbongcawel-viatrm/vite-apps',icon:'bi-code-slash'},
- {tag:'PERSONAL WEBSITE',name:'homepage',desc:'The source repository for this portfolio website, built with Vite and deployed on Cloudflare Workers.',stack:['Vite','JavaScript','Cloudflare Workers'],url:'https://github.com/kbongcawel-viatrm/homepage',icon:'bi-person-badge'}
+ {tag:'SECURITY ENGINEERING',name:'Shadow-Fiend',desc:'A Cloudflare Workers security gateway that applies YAML-driven HTTP request policies, rate limiting and temporary IP bans, with service-based agentic attack detection for layered edge protection.',stack:['Cloudflare Workers','TypeScript','Python','WAF Policies','Rate Limiting','Agentic Detection'],url:'https://github.com/kbongcawel-viatrm/shadow-fiend',icon:'bi-shield-lock'}
 ];
 const certifications=[
  {img:awsCcpImg,name:'AWS Cloud Practitioner',tag:'Cloud'},
