@@ -1,39 +1,7 @@
 /**
- * alchemist— static asset Worker with agentic request inspection.
- *
- * Each request is evaluated by the meepo-1 detection engine over a service
- * binding. High-confidence hits are rejected with 403; everything else falls
- * through to static assets.
+ * alchemist — static asset Worker with agentic request inspection.
  */
 
-export interface Env {
-  ASSETS: Fetcher;
-  MEEPO_1?: DetectionEngine;
-}
-
-interface DetectionEngine {
-  check(payload: RequestPayload): Promise<Hit[]>;
-}
-
-interface RequestPayload {
-  method: string;
-  path: string;
-  query: string;
-  host: string;
-  headers: Record<string, string>;
-  body: string;
-  ip: string;
-  port: number;
-}
-
-interface Hit {
-  sid: string;
-  msg: string;
-  confidence: string;
-  source?: string;
-}
-
-/** Max body forwarded to the engine. Matches invoker's own BODY_CAP. */
 const BODY_CAP = 256 * 1024;
 
 /** Set false to skip inspection of static subresources (css/js/img/font). */
@@ -42,14 +10,14 @@ const INSPECT_ASSETS = true;
 const ASSET_EXT =
   /\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$/i;
 
-function shouldInspect(request: Request, url: URL): boolean {
+function shouldInspect(request, url) {
   if (INSPECT_ASSETS) return true;
   if (request.method !== "GET" && request.method !== "HEAD") return true;
   if (url.pathname.startsWith("/api/")) return true;
   return !ASSET_EXT.test(url.pathname);
 }
 
-async function readBody(request: Request): Promise<string> {
+async function readBody(request) {
   if (request.method === "GET" || request.method === "HEAD") return "";
 
   // Reject oversized bodies from the header before buffering anything.
@@ -65,23 +33,19 @@ async function readBody(request: Request): Promise<string> {
   }
 }
 
-function toHeaders(headers: Headers): Record<string, string> {
-  const out: Record<string, string> = {};
+function toHeaders(headers) {
+  const out = {};
   headers.forEach((value, key) => {
     out[key] = value;
   });
   return out;
 }
 
-async function agenticHits(
-  request: Request,
-  env: Env,
-  url: URL,
-): Promise<Hit[]> {
+async function agenticHits(request, env, url) {
   const engine = env.MEEPO_1;
   if (!engine?.check) return [];
 
-  const payload: RequestPayload = {
+  const payload = {
     method: request.method,
     path: url.pathname,
     query: url.search.slice(1),
@@ -97,11 +61,11 @@ async function agenticHits(
     console.error("meepo-1 check failed", result.reason);
     return [];
   }
-  return Array.isArray(result.value) ? (result.value as Hit[]) : [];
+  return Array.isArray(result.value) ? result.value : [];
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     if (shouldInspect(request, url)) {
