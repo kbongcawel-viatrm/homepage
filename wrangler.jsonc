@@ -28,13 +28,12 @@
       "name": "ratelimit",          // binding name → env.ratelimit
       "namespace_id": "22",         // keep your existing namespace
       "simple": {
-        "limit": 100,               // requests per period, per Cloudflare location
-        "period": 10                // must be 10 or 60
+        "limit": 20,               // requests per period, per Cloudflare location
+        "period": 60                // must be 10 or 60
       }
     }
   ],
   "services": [
-    { "binding": "INVOKER", "service": "invoker" },
     { "binding": "MEEPO", "service": "meepo" }
   ],
   "routes": [
