@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bio-static-page",
+  "name": "alchemist",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "rules": [
@@ -30,7 +30,7 @@
   ],
   "services": [
     {
-      "binding": "MEEPO-1",
+      "binding": "MEEPO_1",
       "service": "meepo-1",
       "environment": "production"
     },
